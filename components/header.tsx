@@ -27,19 +27,19 @@ export default function Header() {
             <a
               href={absoluteUrl("/")}
               data-header-brand
-              className="group inline-flex min-w-0 items-center gap-1.5 leading-tight min-[360px]:gap-2.5 lg:col-start-1 lg:row-start-1 lg:gap-3"
+              className="group inline-flex min-w-0 items-center gap-1.5 leading-tight min-[400px]:gap-2.5 lg:col-start-1 lg:row-start-1 lg:gap-3"
             >
               <BrandSymbol
                 priority
-                className="h-7 w-9 min-[360px]:h-8 min-[360px]:w-14 lg:h-10 lg:w-[4.25rem] xl:h-11 xl:w-20"
+                className="h-[28px] w-[36px] min-[400px]:h-[32px] min-[400px]:w-[56px] lg:h-10 lg:w-[4.25rem] xl:h-11 xl:w-20"
               />
               <span className="flex min-w-0 flex-col justify-center">
-                <span className="whitespace-nowrap text-[0.875rem] font-normal leading-none tracking-[-0.025em] text-primary transition-colors group-hover:text-secondary min-[360px]:text-[1.0625rem] lg:text-2xl xl:text-[2rem]">
+                <span className="whitespace-nowrap text-[14px] font-normal leading-none tracking-[-0.025em] text-primary transition-colors group-hover:text-secondary min-[400px]:text-[17px] lg:text-2xl xl:text-[2rem]">
                   Nicolas Biro, M.D.
                 </span>
                 <span
                   data-header-specialty
-                  className="mt-1 whitespace-nowrap text-xs font-medium leading-none tracking-[0.01em] text-[#805812] min-[360px]:text-[0.8125rem] lg:mt-1.5 lg:text-sm lg:tracking-[0.025em] dark:text-[#e7c77f]"
+                  className="mt-1 whitespace-nowrap text-[11.5px] font-medium leading-none tracking-[0.01em] text-[#805812] min-[400px]:text-[13px] lg:mt-1.5 lg:text-sm lg:tracking-[0.025em] dark:text-[#e7c77f]"
                 >
                   Oculoplastic Surgeon
                 </span>
@@ -53,12 +53,12 @@ export default function Header() {
               <ModeToggle />
               <Button
                 size="sm"
-                className="px-2.5 min-[360px]:px-3.5 xl:px-5"
+                className="px-2.5 min-[400px]:px-3.5 xl:px-5"
                 asChild
               >
                 <a href="/contact">
                   <CalendarDays
-                    className="mr-1.5 hidden h-4 w-4 min-[360px]:block sm:mr-2"
+                    className="mr-1.5 hidden h-4 w-4 min-[400px]:block sm:mr-2"
                     aria-hidden="true"
                   />
                   <span>

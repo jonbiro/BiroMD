@@ -166,7 +166,7 @@ export default async function LocationPage({
                 Open Directions
               </a>
             </Button>
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="h-auto max-w-full whitespace-normal py-2" asChild>
               <a href={office.practiceUrl}>
                 Visit {office.practiceName}
                 <ArrowUpRight className="ml-2 h-4 w-4" />
