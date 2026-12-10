@@ -78,7 +78,7 @@ export default function AboutPage() {
             </p>
             <p>
               His practice includes cosmetic and reconstructive eyelid care, tear-drainage
-              concerns, and orbital conditions. He sees patients through four ophthalmology
+              concerns, and orbital conditions. He sees patients at his own practice, Contour Oculoplastics in Santa Clarita, and through four partner ophthalmology
               practices across the greater Los Angeles area and discusses care in{" "}
               {formatList(siteConfig.languages)}.
             </p>
@@ -156,12 +156,12 @@ export default function AboutPage() {
               Where Dr. Biro Sees Patients
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Dr. Biro sees patients through four ophthalmology practices. Use the
+              Dr. Biro sees patients at his own practice, Contour Oculoplastics in Santa Clarita, and through four partner ophthalmology practices. Use the
               official practice pages to verify current location and appointment information.
             </p>
           </div>
 
-          <div className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {siteConfig.offices.map((office) => (
               <a
                 key={office.id}
@@ -175,7 +175,7 @@ export default function AboutPage() {
                   <span className="block font-semibold text-foreground">{office.practiceName}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">{office.name}</span>
                   <span className="mt-2 inline-flex items-center text-xs font-semibold text-secondary">
-                    Official practice page
+                    {office.ownPractice ? "Dr. Biro’s own practice" : "Official practice page"}
                     <ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </span>

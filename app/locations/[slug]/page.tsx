@@ -105,7 +105,7 @@ export default async function LocationPage({
       <PageIntro
         eyebrow="Office Location"
         title={`Eyelid and Oculoplastic Care in ${office.name}`}
-        description={`Consultations with ${siteConfig.shortName} are available through ${office.practiceName}. ${office.appointmentMode === "online" ? "Request a consultation online or call the office directly." : "Call the office directly to request a consultation."}`}
+        description={`Consultations with ${siteConfig.shortName} are available ${office.ownPractice ? `at ${office.practiceName}, his own private practice` : `through ${office.practiceName}`}. ${office.appointmentMode === "online" ? "Request a consultation online or call the office directly." : "Call the office directly to request a consultation."}`}
         breadcrumbs={[
           { label: "Offices", href: "/locations" },
           { label: office.name },

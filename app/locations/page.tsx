@@ -16,7 +16,7 @@ export default function LocationsPage() {
       <PageIntro
         eyebrow="Locations"
         title="Find an Office"
-        description="Dr. Biro sees patients at four offices across the Greater Los Angeles area. Request a consultation online where available, or call the office directly."
+        description="Dr. Biro sees patients at his own practice in Santa Clarita and at four partner offices across the Greater Los Angeles area. Request a consultation online where available, or call the office directly."
       />
       <section className="site-container grid gap-5 px-4 md:grid-cols-2 md:px-6" aria-label="Office directory">
         {siteConfig.offices.map((office) => (
@@ -24,7 +24,7 @@ export default function LocationsPage() {
             <div className="flex-1 p-5 sm:p-7">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <p>{office.practiceName}</p>
+                <p>{office.practiceName}{office.ownPractice && <span className="normal-case tracking-normal text-muted-foreground"> · Dr. Biro’s own practice</span>}</p>
               </div>
               <h2 className="mt-4 text-[2.15rem] font-semibold leading-[1.08] text-primary sm:text-4xl">
                 {office.name}
