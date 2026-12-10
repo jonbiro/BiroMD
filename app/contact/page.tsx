@@ -72,7 +72,7 @@ export default function ContactPage() {
             <article
               id={`schedule-${office.id}`}
               key={office.id}
-              className="panel flex min-w-0 flex-col overflow-hidden rounded-2xl"
+              className={`panel flex min-w-0 flex-col overflow-hidden rounded-2xl ${office.ownPractice ? "md:col-span-2" : ""}`}
             >
               <div className="flex-1 p-5 sm:p-7">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary">

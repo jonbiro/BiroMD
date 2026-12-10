@@ -91,6 +91,14 @@
     scroll-padding-top: 6.5rem;
   }
 
+  /* 17px base on phones and tablets: this audience skews older, so rem-based
+     text scales up slightly. Desktop keeps 16px, where the header is tuned to fit. */
+  @media screen and (max-width: 1023px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+
   body {
     min-height: 100vh;
     background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 42%, var(--background)) 0, var(--background) 360px);

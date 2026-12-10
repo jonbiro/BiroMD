@@ -130,7 +130,11 @@ export default async function GalleryCasePage({
   const procedures = (item.relatedProcedureSlugs ?? [])
     .map((slug) => getProcedure(slug))
     .filter((procedure) => procedure !== undefined)
-  const publishedCases = getPublishedGalleryCases()
+  // Suggest cases from the same category when there are enough, so a cosmetic
+  // case does not lead straight into a reconstructive one (and vice versa).
+  const allPublishedCases = getPublishedGalleryCases()
+  const sameCategoryCases = allPublishedCases.filter((caseItem) => caseItem.category === item.category)
+  const publishedCases = sameCategoryCases.length >= 3 ? sameCategoryCases : allPublishedCases
   const currentCaseIndex = publishedCases.findIndex((caseItem) => caseItem.id === item.id)
   const neighboringCases = currentCaseIndex >= 0 && publishedCases.length > 1
     ? [
@@ -219,7 +223,7 @@ export default async function GalleryCasePage({
       />
 
       <section className="site-container grid gap-6 px-4 lg:grid-cols-[1.08fr_0.92fr] md:px-6">
-        <div className="panel overflow-hidden rounded-[1.8rem]">
+        <div className="panel self-start overflow-hidden rounded-[1.8rem]">
           <div
             className={`relative flex items-center justify-center bg-accent/45 ${item.sensitive ? "min-h-[17rem]" : ""}`}
             data-sensitive-image={item.sensitive ? "true" : undefined}
