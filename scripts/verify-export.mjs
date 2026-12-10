@@ -65,6 +65,7 @@ const routes = [
   ]),
   "/contact",
   "/locations",
+  "/locations/santa-clarita",
   "/locations/westlake-village",
   "/locations/rancho-cucamonga",
   "/locations/burbank",

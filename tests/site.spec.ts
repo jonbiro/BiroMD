@@ -492,6 +492,7 @@ test("contact page uses official office request links", async ({ page }) => {
   await page.goto("/contact")
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Request a Consultation")
   for (const office of [
+    "Santa Clarita",
     "Westlake Village",
     "Rancho Cucamonga",
     "Burbank",
@@ -527,7 +528,7 @@ test("contact page uses official office request links", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Timing and preparation" })).toBeVisible()
   await expect(page.getByText(/whether testing or dilation may be needed/i)).toBeVisible()
   const emergencyNotice = page.locator("[data-emergency-notice]")
-  const firstOffice = page.locator("#schedule-westlake-village")
+  const firstOffice = page.locator("#schedule-santa-clarita")
   const [emergencyBox, firstOfficeBox] = await Promise.all([
     emergencyNotice.boundingBox(),
     firstOffice.boundingBox(),
@@ -1240,7 +1241,7 @@ test("medical metadata uses the service area and a durable FDA reference", async
   expect(person).toMatchObject({
     jobTitle: "Oculoplastic Surgeon",
   })
-  expect(person?.workLocation).toHaveLength(4)
+  expect(person?.workLocation).toHaveLength(5)
   expect(person?.knowsLanguage).toEqual(["English", "Spanish", "French"])
   expect(person?.sameAs).not.toContain("https://www.acvci.com/")
   expect(procedure).toMatchObject({
@@ -1258,6 +1259,7 @@ test("medical metadata uses the service area and a durable FDA reference", async
     expect(procedure).not.toHaveProperty(unsupportedProperty)
   }
   expect(clinics.map((clinic) => clinic.name)).toEqual([
+    "Contour Oculoplastics - Santa Clarita",
     "DLV Vision - Westlake Village",
     "Pacific Eye Institute - Rancho Cucamonga",
     "A Center for Vision Care - Burbank",
@@ -1328,7 +1330,7 @@ test("referring clinicians receive a safe direct pathway", async ({ page }) => {
   await expect(page.getByText(/should not receive patient records/)).toBeVisible()
   await expect(page.locator("main form")).toHaveCount(0)
   await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0)
-  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(4)
+  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(5)
   await expect(page.getByRole("button", { name: "Print Referral Guide" })).toHaveAttribute(
     "data-print-page",
     "true"
