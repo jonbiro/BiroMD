@@ -16,7 +16,7 @@ import { pageMetadata, siteConfig } from "@/lib/site"
 export const metadata = pageMetadata({
   title: "Eye and Eyelid Symptoms",
   description:
-    `Find patient-friendly guidance for droopy eyelids, under-eye bags, tearing, eyelid malposition, lesions, cancer reconstruction, and thyroid eye concerns in ${siteConfig.serviceAreaLabel}.`,
+    `Plain-language guides to droopy eyelids, under-eye bags, tearing, eyelid lesions, cancer reconstruction, and thyroid eye concerns in ${siteConfig.serviceAreaLabel}.`,
   path: "/concerns",
 })
 
