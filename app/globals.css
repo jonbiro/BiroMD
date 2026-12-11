@@ -8,6 +8,8 @@
 }
 
 @theme {
+  /* Smallest text step raised from 12px to 13px: labels and helper text were hard to read. */
+  --text-xs: 0.8125rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
