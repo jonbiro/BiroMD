@@ -36,9 +36,14 @@ export function ClinicalComparisonPreview({
     const focus = cropToEyes ? image.eyeFocus : undefined
     // Each half is a 1.6:1 band; the share of the full image height it shows.
     const bandShare = image.width / 1.6 / image.height
-    const positionFor = (eyeY: number) => {
-      const offset = (eyeY - bandShare / 2) / (1 - bandShare)
-      return `50% ${(Math.min(1, Math.max(0, offset)) * 100).toFixed(1)}%`
+    // Centre the band on the eyes, but keep it inside its own half of the
+    // stacked photograph so the other photograph never shows.
+    const positionFor = (eyeY: number, half: "before" | "after") => {
+      const margin = 0.012
+      const minTop = half === "before" ? 0 : 0.5 + margin
+      const maxTop = (half === "before" ? 0.5 - margin : 1) - bandShare
+      const top = Math.min(maxTop, Math.max(minTop, eyeY - bandShare / 2))
+      return `50% ${((top / (1 - bandShare)) * 100).toFixed(1)}%`
     }
 
     return (
@@ -63,7 +68,7 @@ export function ClinicalComparisonPreview({
             sizes={sizes}
             deferred={deferred}
             className="h-full w-full object-cover object-top"
-            imageStyle={focus ? { objectPosition: positionFor(focus.before) } : undefined}
+            imageStyle={focus ? { objectPosition: positionFor(focus.before, "before") } : undefined}
           />
           <ComparisonBadge>Before</ComparisonBadge>
         </div>
@@ -76,7 +81,7 @@ export function ClinicalComparisonPreview({
             sizes={sizes}
             deferred={deferred}
             className="h-full w-full object-cover object-bottom"
-            imageStyle={focus ? { objectPosition: positionFor(focus.after) } : undefined}
+            imageStyle={focus ? { objectPosition: positionFor(focus.after, "after") } : undefined}
           />
           <ComparisonBadge>After</ComparisonBadge>
         </div>

@@ -223,6 +223,7 @@ for (const { id, slug, title, category, focus, presentation, technique, procedur
       viewLabel: viewLabel ?? "Primary view",
       comparisonLayout: "vertical",
       comparisonLabel: "Top: Before | Bottom: After",
+      eyeFocus: eyeFocusByAsset[id],
     }],
   })
 }
