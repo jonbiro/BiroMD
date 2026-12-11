@@ -277,6 +277,7 @@ export default async function ProcedurePage({
                     <ClinicalComparisonPreview
                       image={item.images[0]}
                       sizes="(max-width: 768px) 46vw, (max-width: 1024px) 23vw, 15vw"
+                      cropToEyes
                     />
                     <span className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground group-hover:text-secondary">
                       {item.title}

@@ -22,6 +22,7 @@ export type GalleryCaseImage = {
   viewLabel: string
   comparisonLayout: "vertical" | "horizontal"
   comparisonLabel: string
+  eyeFocus?: { before: number; after: number }
 }
 
 export type GalleryCase = {
@@ -42,6 +43,22 @@ export type GalleryCase = {
 
 const assets = galleryAssets as GalleryAsset[]
 
+// Vertical position of the eyes in each half of a stacked before/after
+// photograph, as a fraction of the full image height. Thumbnails use it to
+// frame the eyelids instead of the whole face. Case pages still show the
+// full photograph.
+const eyeFocusByAsset: Record<string, { before: number; after: number }> = {
+  "upper-lower-blepharoplasty-front": { before: 0.24, after: 0.75 },
+  "upper-blepharoplasty-front": { before: 0.11, after: 0.605 },
+  "lower-blepharoplasty": { before: 0.25, after: 0.735 },
+  "ptosis-case-01": { before: 0.27, after: 0.665 },
+  "ptosis-case-02": { before: 0.38, after: 0.79 },
+  "upper-blepharoplasty-case-02": { before: 0.265, after: 0.735 },
+  "upper-blepharoplasty-case-03": { before: 0.24, after: 0.71 },
+  "upper-blepharoplasty-case-04": { before: 0.24, after: 0.775 },
+  "blepharoplasty-frontal-case": { before: 0.365, after: 0.865 },
+}
+
 function assetsFor(caseId: string, alt: string): GalleryCaseImage[] {
   const caseAssets = assets.filter((asset) => (asset.caseId ?? asset.id) === caseId)
 
@@ -57,6 +74,7 @@ function assetsFor(caseId: string, alt: string): GalleryCaseImage[] {
     viewLabel: asset.viewLabel,
     comparisonLayout: asset.comparisonLayout,
     comparisonLabel: asset.comparisonLabel,
+    eyeFocus: eyeFocusByAsset[asset.id],
   }))
 }
 
