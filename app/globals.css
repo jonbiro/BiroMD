@@ -659,9 +659,26 @@
     margin: 0.65in;
   }
 
-  html {
+  /* Paper is always light: reset the palette so a page printed while the
+     site is in dark mode does not come out as pale text on white. */
+  :root,
+  html.dark {
     color-scheme: light;
     scroll-padding-top: 0;
+    --background: #ffffff;
+    --foreground: #0f1f33;
+    --primary: #0b3558;
+    --primary-foreground: #f8fbff;
+    --secondary: #0b716d;
+    --secondary-foreground: #ffffff;
+    --accent: #f1f7fa;
+    --accent-foreground: #12273c;
+    --muted: #f7fafc;
+    --muted-foreground: #435a75;
+    --card: #ffffff;
+    --card-foreground: #0f1f33;
+    --border: #c8d8e7;
+    --input: #b8cddd;
   }
 
   body {
@@ -695,6 +712,8 @@
 
   a {
     color: #0b3558 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     text-decoration: underline;
   }
 }
