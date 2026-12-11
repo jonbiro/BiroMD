@@ -13,6 +13,7 @@ import {
 import { PageIntro } from "@/components/page-intro"
 import { PageJumpLinks } from "@/components/page-jump-links"
 import { ConsultationCta } from "@/components/consultation-cta"
+import { ClinicalComparisonPreview } from "@/components/clinical-comparison-preview"
 import { Button } from "@/components/ui/button"
 import { patientConcerns } from "@/lib/concerns"
 import {
@@ -89,6 +90,7 @@ export default async function ProcedurePage({
   const breadcrumbId = `${procedureUrl}#breadcrumb`
   const procedureId = `${procedureUrl}#procedure`
   const websiteId = absoluteUrl("/#website")
+  const previewCases = matchingCases.filter((item) => !item.sensitive).slice(0, 3)
 
   const schema = {
     "@context": "https://schema.org",
@@ -247,6 +249,46 @@ export default async function ProcedurePage({
           <p className="mt-4 max-w-4xl text-muted-foreground">{procedure.nextSteps}</p>
         </div>
       </section>
+
+      {previewCases.length > 0 ? (
+        <section
+          className="site-container px-4 md:px-6"
+          aria-labelledby="procedure-results-title"
+          data-procedure-results
+        >
+          <div className="panel rounded-[1.8rem] p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
+              Before and after
+            </p>
+            <h2 id="procedure-results-title" className="mt-2 text-3xl font-semibold text-primary">
+              Related Patient Cases
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Photographs are published with written patient authorization. Every patient heals
+              differently, and individual results vary.
+            </p>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {previewCases.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={galleryCasePath(item)}
+                    className="group block h-full overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-secondary"
+                  >
+                    <ClinicalComparisonPreview
+                      image={item.images[0]}
+                      sizes="(max-width: 768px) 46vw, (max-width: 1024px) 23vw, 15vw"
+                    />
+                    <span className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground group-hover:text-secondary">
+                      {item.title}
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section
         id="patient-resources"
