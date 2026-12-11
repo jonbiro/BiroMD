@@ -91,6 +91,7 @@ export function GalleryView({ cases }: GalleryViewProps) {
                       sizes="(max-width: 768px) 46vw, (max-width: 1280px) 23vw, 16vw"
                       fullSizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 32vw"
                       deferred={item.sensitive}
+                      cropToEyes={!item.sensitive}
                     />
                   </div>
                   <button

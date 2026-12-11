@@ -1,3 +1,4 @@
+import type React from "react"
 import { cn } from "@/lib/utils"
 import { contourCaseImageBase } from "@/lib/gallery-cases"
 
@@ -7,6 +8,7 @@ export function ClinicalCaseImage({
   width,
   height,
   className,
+  imageStyle,
   sizes,
   loading = "lazy",
   deferred = false,
@@ -16,6 +18,7 @@ export function ClinicalCaseImage({
   width: number
   height: number
   className?: string
+  imageStyle?: React.CSSProperties
   sizes: string
   loading?: "eager" | "lazy"
   deferred?: boolean
@@ -34,6 +37,7 @@ export function ClinicalCaseImage({
           loading={loading}
           decoding="async"
           className={cn("h-full w-full object-contain", className)}
+          style={imageStyle}
         />
       </picture>
     )
@@ -69,6 +73,7 @@ export function ClinicalCaseImage({
         loading={loading}
         decoding="async"
         className={cn("h-full w-full object-contain", className)}
+          style={imageStyle}
       />
     </picture>
   )

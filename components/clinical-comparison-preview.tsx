@@ -19,17 +19,32 @@ export function ClinicalComparisonPreview({
   sizes,
   fullSizes,
   deferred = false,
+  cropToEyes = false,
   className,
 }: {
   image: GalleryCaseImage
   sizes: string
   fullSizes?: string
   deferred?: boolean
+  /** Frame each half on the eyelids; for thumbnails only. */
+  cropToEyes?: boolean
   className?: string
 }) {
   if (image.comparisonLayout === "vertical") {
     const beforeAlt = image.alt.replace(/^Before and after/i, "Before")
     const afterAlt = image.alt.replace(/^Before and after/i, "After")
+    const focus = cropToEyes ? image.eyeFocus : undefined
+    // Each half is a 1.6:1 band; the share of the full image height it shows.
+    const bandShare = image.width / 1.6 / image.height
+    // Centre the band on the eyes, but keep it inside its own half of the
+    // stacked photograph so the other photograph never shows.
+    const positionFor = (eyeY: number, half: "before" | "after") => {
+      const margin = 0.012
+      const minTop = half === "before" ? 0 : 0.5 + margin
+      const maxTop = (half === "before" ? 0.5 - margin : 1) - bandShare
+      const top = Math.min(maxTop, Math.max(minTop, eyeY - bandShare / 2))
+      return `50% ${((top / (1 - bandShare)) * 100).toFixed(1)}%`
+    }
 
     return (
       <div
@@ -37,7 +52,8 @@ export function ClinicalComparisonPreview({
           "grid w-full grid-cols-2 overflow-hidden bg-accent/45",
           className
         )}
-        style={{ aspectRatio: `${image.width * 4} / ${image.height}` }}
+        style={{ aspectRatio: focus ? "3.2 / 1" : `${image.width * 4} / ${image.height}` }}
+        data-comparison-crop={focus ? "eyes" : undefined}
         role="img"
         aria-label={`${image.alt}. Before photograph on the left and after photograph on the right.`}
         data-comparison-preview
@@ -52,6 +68,7 @@ export function ClinicalComparisonPreview({
             sizes={sizes}
             deferred={deferred}
             className="h-full w-full object-cover object-top"
+            imageStyle={focus ? { objectPosition: positionFor(focus.before, "before") } : undefined}
           />
           <ComparisonBadge>Before</ComparisonBadge>
         </div>
@@ -64,6 +81,7 @@ export function ClinicalComparisonPreview({
             sizes={sizes}
             deferred={deferred}
             className="h-full w-full object-cover object-bottom"
+            imageStyle={focus ? { objectPosition: positionFor(focus.after, "after") } : undefined}
           />
           <ComparisonBadge>After</ComparisonBadge>
         </div>
