@@ -47,7 +47,7 @@ export async function generateMetadata({
 
   const metadata = pageMetadata({
     title: `${item.seoTitle ?? item.title} Before and After`,
-    description: `${item.presentation} Review the documented surgical approach and authorized before-and-after image. Individual results vary.`,
+    description: `${item.presentation} Authorized before-and-after photographs. Individual results vary.`,
     path: galleryCasePath(item),
   })
 

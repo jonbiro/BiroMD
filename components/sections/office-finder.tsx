@@ -27,7 +27,7 @@ export function OfficeFinder() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
-        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {siteConfig.offices.map((office) => (
             <li key={office.id} className="min-w-0">
               <a
