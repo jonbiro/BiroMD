@@ -27,7 +27,7 @@ export default function Header() {
             <a
               href={absoluteUrl("/")}
               data-header-brand
-              className="group inline-flex min-w-0 items-center gap-1.5 leading-tight min-[400px]:gap-2.5 lg:col-start-1 lg:row-start-1 lg:gap-3"
+              className="group inline-flex min-h-11 min-w-0 items-center gap-1.5 leading-tight min-[400px]:gap-2.5 lg:col-start-1 lg:row-start-1 lg:gap-3"
             >
               <BrandSymbol
                 priority

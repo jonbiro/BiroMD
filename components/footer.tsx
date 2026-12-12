@@ -30,13 +30,13 @@ export default function Footer() {
           <details
             open
             suppressHydrationWarning
-            className="footer-disclosure border-b border-border pb-1 md:border-0 md:pb-0"
+            className="footer-disclosure border-b border-border pb-1 md:col-span-2 md:border-0 md:pb-0 lg:col-span-1"
           >
             <summary className="footer-disclosure-summary">
               <span>Offices</span>
             </summary>
             <div className="footer-disclosure-content pt-4 md:pt-0">
-              <ul className="grid gap-x-5 gap-y-4 text-[0.9375rem] text-foreground/90 lg:grid-cols-2">
+              <ul className="grid gap-x-5 gap-y-4 text-[0.9375rem] text-foreground/90 md:grid-cols-3 lg:grid-cols-2">
               {siteConfig.offices.map((office) => (
                 <li key={office.id} className="space-y-1.5">
                   <a

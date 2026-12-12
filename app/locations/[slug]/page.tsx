@@ -50,7 +50,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     title: `Eyelid Surgery in ${office.name}, CA`,
-    description: `Visit Dr. Nicolas Biro for eyelid and oculoplastic care at ${office.practiceName}, ${office.address}. Call ${office.phoneDisplay} to request a consultation.`,
+    description: `Eyelid surgeon Dr. Nicolas Biro at ${office.practiceName}, ${office.address}. Call ${office.phoneDisplay} to request a consultation.`,
     path: `/locations/${office.id}`,
   })
 }

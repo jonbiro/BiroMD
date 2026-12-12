@@ -7,7 +7,7 @@ import { GalleryView } from "./gallery-view"
 export const metadata: Metadata = pageMetadata({
   title: "Blepharoplasty Before & After | Los Angeles",
   description:
-    "View authorized before-and-after cases for upper and lower blepharoplasty and reconstructive oculoplastic procedures performed by Dr. Nicolas Biro. Individual results vary.",
+    "Authorized before-and-after cases of eyelid surgery and reconstructive oculoplastic procedures by Dr. Nicolas Biro. Individual results vary.",
   path: "/gallery",
 })
 

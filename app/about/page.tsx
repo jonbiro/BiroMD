@@ -161,7 +161,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-7 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {siteConfig.offices.map((office) => (
               <a
                 key={office.id}

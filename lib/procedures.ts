@@ -91,7 +91,7 @@ export const procedures: Procedure[] = [
     shortTitle: "Lower blepharoplasty",
     seoTitle: "Lower Blepharoplasty for Under-Eye Bags in LA",
     seoDescription:
-      "Learn how lower eyelid surgery may address under-eye bags and how Dr. Nicolas Biro evaluates eyelid support, eye prominence, skin, fat, and the lid-cheek contour.",
+      "Learn how lower eyelid surgery may address under-eye bags and how Dr. Biro evaluates eyelid support, eye prominence, skin, fat, and the lid-cheek contour.",
     categoryId: "cosmetic-eyelid-surgery",
     categoryLabel: "Cosmetic Eyelid Surgery",
     summary:

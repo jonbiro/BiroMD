@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             </p>
             <a
               href="/notice-of-privacy-practices"
-              className="mt-4 inline-flex items-center text-sm font-semibold text-secondary hover:underline"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-secondary hover:underline"
             >
               View office privacy notices
               <ArrowRight className="ml-2 h-4 w-4" />

@@ -27,9 +27,20 @@ export function OfficeFinder() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
-        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {siteConfig.offices.map((office) => (
-            <li key={office.id} className="min-w-0">
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-6 lg:grid-cols-5">
+          {siteConfig.offices.map((office, index) => (
+            // Five offices: the first fills the phone-landscape row, and at tablet
+            // width the rows are two wide cards then three, so none sits alone.
+            <li
+              key={office.id}
+              className={`min-w-0 lg:col-span-1 ${
+                index === 0
+                  ? "sm:col-span-2 md:col-span-3"
+                  : index === 1
+                    ? "md:col-span-3"
+                    : "md:col-span-2"
+              }`}
+            >
               <a
                 href={`/locations/${office.id}`}
                 className="group flex h-full min-h-16 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-secondary hover:bg-accent"
